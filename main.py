@@ -321,8 +321,14 @@ def draw_scene(cv):
 
 
 # ---------------------------------------------------------------- entrypoint
-def main():
+def output_dir():
+    """Directory the entry PNG goes to (grader env var, else /output)."""
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return out_dir
+
+
+def main():
+    out_dir = output_dir()
     os.makedirs(out_dir, exist_ok=True)
     cv = CV(768, 768, ss=2)
     draw_scene(cv)
